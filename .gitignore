@@ -1,0 +1,15 @@
+/data/
+/backups/
+/.runtime/
+/node_modules/
+.env
+*.pem
+*.key
+*.ovpn
+*.log
+__pycache__/
+*.pyc
+*.bak
+*.backup
+*.permission-backup
+*.transport-backup

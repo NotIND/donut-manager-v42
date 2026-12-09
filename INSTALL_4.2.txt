@@ -1,0 +1,13 @@
+DONUT MANAGER 4.2 — SERVICE RECOVERY
+
+Fresh Ubuntu/Debian VPS (normal sudo-enabled SSH user, not root):
+ sudo apt-get update && sudo apt-get install -y git && git clone https://github.com/NotIND/donut-manager-v42.git ~/donut-manager && cd ~/donut-manager && bash install.sh
+Requires the repo to be published and accessible, a dedicated VPS with public IPv4, systemd and sudo access. Restrict inbound TCP 3000 to your own IP in cloud firewall. Configure your own or permitted server and VPN profiles via the dashboard. Fresh install creates new credentials.
+
+Upgrade existing 4.1 (including previous hotfixes) without replacing data:
+ TMP=$(mktemp -d) && git clone --depth 1 https://github.com/NotIND/donut-manager-v42.git "$TMP/source" && bash "$TMP/source/scripts/upgrade-vps.sh"
+Optional check only: append --check-only to the script invocation. Tests and installed serializer checks run before modifying live code. Source backup and rollback included. Existing runtime, data, VPN configuration and services remain. Starts fresh manager and verifies formerly active worker PIDs. Start accounts manually after upgrading. Use only with server permission.
+
+Dashboard: https://YOUR_VPS_IP:3000; user admin; password: cat ~/donut-manager/data/dashboard-password
+Systemd dashboard auto-start: systemctl is-enabled donut-manager.service; systemctl is-active donut-manager.service
+Termux LAN instructions from 4.1 still apply, with 4.2 archive and folder instead. Experimental stationary input only on 1.26.60; not a full physics client.
